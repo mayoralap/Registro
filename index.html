@@ -1,0 +1,870 @@
+<!-- Registro a Columba Notebook Pro -->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registro a Columba Notebook Pro</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f0ebf8;
+      --accent: #673ab7;
+      --accent-dark: #512da8;
+      --card-bg: #ffffff;
+      --border-light: #dadce0;
+      --text-main: #202124;
+      --text-muted: #5f6368;
+      --danger: #d93025;
+    }
+
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      margin: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      padding: 20px 12px 36px 12px;
+      box-sizing: border-box;
+    }
+
+    .form-wrapper {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .top-banner {
+      height: 10px;
+      background-color: var(--accent);
+      border-radius: 8px 8px 0 0;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 12px;
+      box-sizing: border-box;
+    }
+
+    .card-header {
+      margin-top: 0;
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+
+    h1.registro-titulo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 0 0 12px 0;
+      color: var(--text-main);
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0 0 12px 0;
+      color: var(--text-main);
+    }
+
+    p {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin: 0 0 10px 0;
+      color: var(--text-main);
+    }
+
+    .required-note {
+      font-size: 0.82rem;
+      color: var(--danger);
+      font-weight: 500;
+      margin: 10px 0 0 0;
+    }
+
+    .section-box {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      margin-top: 12px;
+      overflow: hidden;
+    }
+
+    .section-title-bar {
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      letter-spacing: 0.4px;
+    }
+
+    .section-subtitle {
+      padding: 14px 20px;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-main);
+      line-height: 1.4;
+    }
+
+    .field-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .fa-icon-accent {
+      color: var(--accent);
+      font-size: 1rem;
+    }
+
+    .req-star {
+      color: var(--danger);
+      font-weight: 700;
+    }
+
+    .field-help {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .input-line {
+      width: 100%;
+      border: none;
+      border-bottom: 1.5px solid var(--border-light);
+      padding: 9px 4px;
+      font-size: 0.92rem;
+      font-family: 'Inter', Arial, sans-serif;
+      color: var(--text-main);
+      background: transparent;
+      box-sizing: border-box;
+      transition: border-color 0.2s;
+    }
+
+    .input-line:focus {
+      outline: none;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .checkbox-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .checkbox-option input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .consent-list {
+      margin: 8px 0 14px 0;
+      padding-left: 20px;
+      font-size: 0.84rem;
+      color: #3c4043;
+      line-height: 1.5;
+    }
+
+    .consent-list li {
+      margin-bottom: 6px;
+    }
+
+    .steps-list {
+      margin: 10px 0 14px 0;
+      padding-left: 20px;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    .steps-list li {
+      margin-bottom: 8px;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.2s, opacity 0.2s;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-submit {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background-color: var(--accent-dark);
+    }
+
+    .btn-back {
+      background-color: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border-light);
+    }
+
+    .btn-back:hover:not(:disabled) {
+      background-color: #f8f9fa;
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .status-msg.ok {
+      display: block;
+      background-color: #e6f4ea;
+      color: #137333;
+      border: 1px solid #ceead6;
+    }
+
+    .status-msg.error {
+      display: block;
+      background-color: #fce8e6;
+      color: #c5221f;
+      border: 1px solid #fad2cf;
+    }
+
+    .confirmacion-card {
+      display: none;
+      margin-top: 0;
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+
+    .confirmacion-card.visible {
+      display: block;
+    }
+
+    .cn-toast-fallback {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      max-width: 360px;
+      z-index: 99999;
+      padding: 12px 16px;
+      border-radius: 8px;
+      color: #ffffff;
+      background-color: #202124;
+      font-size: 0.88rem;
+      font-weight: 500;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      pointer-events: none;
+    }
+
+    .cn-toast-fallback.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cn-toast-fallback.success {
+      background-color: #137333;
+    }
+
+    .cn-toast-fallback.error {
+      background-color: #c5221f;
+    }
+
+    .cn-toast-fallback.info {
+      background-color: #512da8;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="form-wrapper">
+    <div class="top-banner"></div>
+
+    <form id="registroForm" onsubmit="enviarRegistro(event)" novalidate>
+      <div class="card card-header">
+        <h1 class="registro-titulo">Registro a Columba Notebook Pro</h1>
+        <p>
+          Completa este formulario para activar tu registro y aprobación de prueba en <strong>Columba Notebook Pro</strong>.
+          <strong>Puedes empezar a utilizar la aplicación hoy mismo sin necesidad de contactarme</strong>; una vez enviado
+          el formulario, ya podrás acceder a la prueba e iniciar sesión.
+        </p>
+        <p class="required-note">* Indica que la pregunta es obligatoria</p>
+      </div>
+
+      <div class="card">
+        <label for="correo" class="field-label">
+          <i class="fa-solid fa-envelope fa-icon-accent"></i>
+          <span>Correo electrónico <span class="req-star">*</span></span>
+        </label>
+        <input type="email" id="correo" name="correo" list="listaCorreosPrevios" autocomplete="email"
+          class="input-line" placeholder="Tu correo electrónico"
+          oninput="manejarEntradaCorreo()" onblur="guardarCorreoSiEsValido()" required>
+        <datalist id="listaCorreosPrevios"></datalist>
+        <label class="checkbox-option" for="registrarCorreo">
+          <input type="checkbox" id="registrarCorreo" name="registrarCorreo" checked
+            onchange="actualizarEstadoBotonVolver()">
+          <span id="labelRegistrarCorreo">Registrar este correo como el correo que se incluirá al enviar mi
+            respuesta</span>
+        </label>
+      </div>
+
+      <div class="section-box">
+        <div class="section-title-bar">DATOS DE CONTACTO</div>
+        <div class="section-subtitle">Obtener la Aplicación Agenda Electrónica de gestión de Palomar y la etapa de
+          Conquista</div>
+      </div>
+
+      <div class="card">
+        <label for="nombre" class="field-label">
+          <i class="fa-solid fa-user fa-icon-accent"></i>
+          <span>Nombre <span class="req-star">*</span></span>
+        </label>
+        <input type="text" id="nombre" name="nombre" autocomplete="name" class="input-line" placeholder="Tu respuesta"
+          oninput="actualizarEstadoBotonVolver()" required>
+      </div>
+
+      <div class="card">
+        <label for="telefono" class="field-label">
+          <i class="fa-solid fa-phone fa-icon-accent"></i>
+          <span>Número de teléfono <span class="req-star">*</span></span>
+        </label>
+        <span class="field-help">Usado exclusivamente para identificar tu país mediante el prefijo internacional y, si
+          es necesario, contactarte. No será compartido.</span>
+        <input type="tel" id="telefono" name="telefono" autocomplete="tel" class="input-line" placeholder="Tu respuesta"
+          oninput="actualizarEstadoBotonVolver()" required>
+      </div>
+
+      <div class="card">
+        <label for="preguntas" class="field-label">❓ ¿Tienes alguna pegunta o sugerencias?</label>
+        <input type="text" id="preguntas" name="preguntas" class="input-line" placeholder="Tu respuesta"
+          oninput="actualizarEstadoBotonVolver()">
+      </div>
+
+      <div class="card">
+        <div class="field-label">📝 Registro y Consentimiento para el Tratamiento de Datos <span
+            class="req-star">*</span></div>
+        <p>
+          He leído y doy mi consentimiento para la recopilación y tratamiento de mis datos conforme a los
+          <strong>Términos del Servicio</strong> y la <strong>Política de Privacidad</strong> disponibles en el sitio
+          oficial Columba Notebook Pro.
+        </p>
+        <span class="field-help">Al hacer clic en "Sí, Acepto", usted confirma que:</span>
+        <ul class="consent-list">
+          <li>Ha tenido la oportunidad de revisar los documentos asociados en la plataforma.</li>
+          <li>Acepta que el servicio valida su sesión mediante su correo electrónico y acceso autoizado para verificar
+            su estatus de usuario Pro o membresía activa.</li>
+          <li>Reconoce que sus datos e información operativa se mantienen estrictamente privados, sin compartirse ni
+            venderse con terceros.</li>
+        </ul>
+        <label class="checkbox-option" for="consentimiento">
+          <input type="checkbox" id="consentimiento" name="consentimiento" onchange="actualizarEstadoBotonVolver()" required>
+          <span>Sí, Acepto</span>
+        </label>
+      </div>
+
+      <div class="actions-row">
+        <button type="submit" id="btnEnviar" class="btn btn-submit">
+          <i class="fas fa-paper-plane"></i>
+          <span>Enviar</span>
+        </button>
+        <button type="button" id="btnVolver" class="btn btn-back" onclick="volverAtras()">
+          <i class="fas fa-arrow-left"></i>
+          <span>Volver</span>
+        </button>
+      </div>
+
+      <div id="estadoRegistro" class="status-msg"></div>
+    </form>
+
+    <div id="confirmacionRegistroCard" class="card confirmacion-card">
+      <h2>✅ ¡Registro completado con éxito! 🎉 ¡Bienvenido!</h2>
+      <p>
+        <strong>Ya puedes empezar a usar la aplicación hoy mismo sin necesidad de contactarme.</strong> Tu registro y
+        aprobación de prueba están listos; sigue estos pasos para entrar:
+      </p>
+      <p id="correoRegistradoConfirmacion" class="field-help"></p>
+      <ol class="steps-list">
+        <li><strong>Acepta la invitación:</strong> Haz clic en el botón que dice <strong>"Become a tester"</strong> (o <strong>"Accept the invite"</strong>) para confirmar tu lugar en el grupo de prueba.</li>
+        <li><strong>Descarga la aplicación:</strong> En esa misma página, busca el enlace <strong>"Install the app on Google Play"</strong> (o <strong>"Download it on Google Play"</strong>) para bajarla. <em>(Si tarda un poco en aparecer activa, es normal).</em></li>
+        <li><strong>Inicia sesión:</strong> Abre la app ya instalada en tu celular e inicia sesión directamente con el correo que acabas de registrar.</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    const ENDPOINT_COLUMBA = "https://script.google.com/macros/s/AKfycbzik1lxLtXR8Sfqo_Y7MYKrr0mdSzFOYdFZmBZz1v0qeD9S0ICmfREAcK1hs-Srvxpl/exec";
+    const CLAVE_HISTORIAL_CORREOS = "CN_HISTORIAL_CORREOS_REGISTRO";
+    const MAX_HISTORIAL_CORREOS = 8;
+    const CLAVES_CORREO_LOCAL = [
+      "CN_USER_EMAIL",
+      "CN_TESTER_EMAIL",
+      "CN_PLANES_EMAIL",
+      "cnb_tester_email",
+      "userEmail",
+      "email"
+    ];
+    let correoAutocompletadoInicial = "";
+
+    function normalizarCorreo(valor) {
+      return String(valor || "").trim().toLowerCase();
+    }
+
+    function esCorreoValido(valor) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizarCorreo(valor));
+    }
+
+    function extraerCorreoRecursivo(dato) {
+      if (!dato) return "";
+      if (typeof dato === "string") {
+        const limpio = normalizarCorreo(dato);
+        return esCorreoValido(limpio) ? limpio : "";
+      }
+      if (Array.isArray(dato)) {
+        for (let i = 0; i < dato.length; i++) {
+          const res = extraerCorreoRecursivo(dato[i]);
+          if (res) return res;
+        }
+        return "";
+      }
+      if (typeof dato === "object") {
+        const clavesPrioritarias = ["userEmail", "email", "correo", "testerEmail", "mail"];
+        for (let i = 0; i < clavesPrioritarias.length; i++) {
+          const val = extraerCorreoRecursivo(dato[clavesPrioritarias[i]]);
+          if (val) return val;
+        }
+        const keys = Object.keys(dato);
+        for (let i = 0; i < keys.length; i++) {
+          const res = extraerCorreoRecursivo(dato[keys[i]]);
+          if (res) return res;
+        }
+      }
+      return "";
+    }
+
+    function buscarCorreoEnTextoOJSON(valor) {
+      if (!valor) return "";
+      const texto = String(valor).trim();
+
+      if (esCorreoValido(texto)) {
+        return normalizarCorreo(texto);
+      }
+
+      if ((texto.startsWith("{") && texto.endsWith("}")) || (texto.startsWith("[") && texto.endsWith("]"))) {
+        try {
+          const parsed = JSON.parse(texto);
+          const encontrado = extraerCorreoRecursivo(parsed);
+          if (encontrado) return encontrado;
+        } catch (_) { }
+      }
+
+      return "";
+    }
+
+    function registrarCorreoEnHistorial(correo) {
+      const limpio = normalizarCorreo(correo);
+      if (!esCorreoValido(limpio)) return [];
+
+      let lista = [];
+      try {
+        const raw = localStorage.getItem(CLAVE_HISTORIAL_CORREOS);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed)) {
+          lista = parsed.map(normalizarCorreo).filter(esCorreoValido);
+        }
+      } catch (_) {
+        lista = [];
+      }
+
+      lista = [limpio, ...lista.filter((item) => item !== limpio)].slice(0, MAX_HISTORIAL_CORREOS);
+
+      try {
+        localStorage.setItem(CLAVE_HISTORIAL_CORREOS, JSON.stringify(lista));
+        localStorage.setItem("CN_USER_EMAIL", limpio);
+        localStorage.setItem("CN_TESTER_EMAIL", limpio);
+        localStorage.setItem("CN_PLANES_EMAIL", limpio);
+      } catch (_) { }
+
+      try {
+        sessionStorage.setItem("CN_PLANES_EMAIL", limpio);
+      } catch (_) { }
+
+      actualizarDatalistCorreos(lista);
+      return lista;
+    }
+
+    function recuperarHistorialEscrituraCorreo() {
+      const encontrados = [];
+
+      function agregar(candidato) {
+        const limpio = buscarCorreoEnTextoOJSON(candidato);
+        if (limpio && !encontrados.includes(limpio)) {
+          encontrados.push(limpio);
+        }
+      }
+
+      try {
+        const params = new URLSearchParams(window.location.search);
+        ["email", "correo", "userEmail", "mail"].forEach((param) => agregar(params.get(param)));
+      } catch (_) { }
+
+      try {
+        const rawHistorial = localStorage.getItem(CLAVE_HISTORIAL_CORREOS);
+        if (rawHistorial) {
+          const parsed = JSON.parse(rawHistorial);
+          if (Array.isArray(parsed)) {
+            parsed.forEach(agregar);
+          }
+        }
+      } catch (_) { }
+
+      CLAVES_CORREO_LOCAL.forEach((clave) => {
+        try {
+          agregar(localStorage.getItem(clave));
+        } catch (_) { }
+      });
+
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const clave = localStorage.key(i);
+          agregar(localStorage.getItem(clave));
+        }
+      } catch (_) { }
+
+      try {
+        for (let i = 0; i < sessionStorage.length; i++) {
+          const clave = sessionStorage.key(i);
+          agregar(sessionStorage.getItem(clave));
+        }
+      } catch (_) { }
+
+      return {
+        ultimo: encontrados[0] || "",
+        historial: encontrados
+      };
+    }
+
+    function actualizarDatalistCorreos(historial) {
+      const datalist = document.getElementById("listaCorreosPrevios");
+      if (!datalist) return;
+
+      datalist.innerHTML = "";
+      (historial || []).forEach((correo) => {
+        const opt = document.createElement("option");
+        opt.value = correo;
+        datalist.appendChild(opt);
+      });
+    }
+
+    function rellenarCampoCorreo(correo, { forzar = false } = {}) {
+      const inputCorreo = document.getElementById("correo");
+      if (!inputCorreo) return false;
+
+      const limpio = normalizarCorreo(correo);
+      if (!esCorreoValido(limpio)) return false;
+
+      const valorActual = normalizarCorreo(inputCorreo.value);
+      const usuarioYaEscribioAlgoDistinto =
+        valorActual &&
+        valorActual !== normalizarCorreo(correoAutocompletadoInicial);
+
+      if (!forzar && usuarioYaEscribioAlgoDistinto) {
+        return false;
+      }
+
+      if (inputCorreo.value !== limpio) {
+        inputCorreo.value = limpio;
+      }
+
+      correoAutocompletadoInicial = limpio;
+      refrescarTextoCorreo();
+      actualizarEstadoBotonVolver();
+      return true;
+    }
+
+    function intentarAutocompletarCorreo() {
+      const { ultimo, historial } = recuperarHistorialEscrituraCorreo();
+      actualizarDatalistCorreos(historial);
+
+      if (ultimo) {
+        const aplicado = rellenarCampoCorreo(ultimo, { forzar: false });
+        if (aplicado) {
+          registrarCorreoEnHistorial(ultimo);
+        }
+      }
+    }
+
+    function guardarCorreoSiEsValido() {
+      const inputCorreo = document.getElementById("correo");
+      const val = normalizarCorreo(inputCorreo ? inputCorreo.value : "");
+      if (esCorreoValido(val)) {
+        registrarCorreoEnHistorial(val);
+      }
+    }
+
+    function manejarEntradaCorreo() {
+      refrescarTextoCorreo();
+      actualizarEstadoBotonVolver();
+      guardarCorreoSiEsValido();
+    }
+
+    function ToastShow(mensaje, tipo = "info") {
+      if (typeof window.toastShow === "function" && window.toastShow !== ToastShow) {
+        window.toastShow(mensaje, tipo);
+        return;
+      }
+      if (window.ToastShow && typeof window.ToastShow.show === "function") {
+        window.ToastShow.show(mensaje, tipo);
+        return;
+      }
+      if (typeof Swal !== "undefined" && Swal && typeof Swal.fire === "function") {
+        Swal.fire({
+          toast: true,
+          position: "top-end",
+          icon: tipo === "error" ? "error" : (tipo === "success" ? "success" : "info"),
+          title: mensaje,
+          showConfirmButton: false,
+          timer: 2600
+        });
+        return;
+      }
+
+      let toastEl = document.getElementById("cnToastFallback");
+      if (!toastEl) {
+        toastEl = document.createElement("div");
+        toastEl.id = "cnToastFallback";
+        toastEl.className = "cn-toast-fallback";
+        document.body.appendChild(toastEl);
+      }
+      toastEl.textContent = mensaje;
+      toastEl.className = `cn-toast-fallback ${tipo} show`;
+
+      clearTimeout(toastEl._hideTimer);
+      toastEl._hideTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2800);
+    }
+
+    function refrescarTextoCorreo() {
+      const inputCorreo = document.getElementById("correo");
+      const label = document.getElementById("labelRegistrarCorreo");
+      const valor = String(inputCorreo ? inputCorreo.value : "").trim();
+      if (!label) return;
+      label.textContent = valor
+        ? `Registrar ${valor} como el correo que se incluirá al enviar mi respuesta`
+        : "Registrar este correo como el correo que se incluirá al enviar mi respuesta";
+    }
+
+    function actualizarEstadoBotonVolver() {
+      const btnVolver = document.getElementById("btnVolver");
+      if (!btnVolver) return;
+
+      const correoVal = normalizarCorreo((document.getElementById("correo") || {}).value);
+      const correoModificado = correoVal !== normalizarCorreo(correoAutocompletadoInicial);
+      const nombreVal = String((document.getElementById("nombre") || {}).value || "").trim();
+      const telefonoVal = String((document.getElementById("telefono") || {}).value || "").trim();
+      const preguntasVal = String((document.getElementById("preguntas") || {}).value || "").trim();
+      const registrarCorreoMarcado = Boolean((document.getElementById("registrarCorreo") || {}).checked);
+      const consentimientoMarcado = Boolean((document.getElementById("consentimiento") || {}).checked);
+
+      const registrarCorreoCambiado = !registrarCorreoMarcado;
+
+      const formularioIniciado = Boolean(
+        correoModificado ||
+        nombreVal ||
+        telefonoVal ||
+        preguntasVal ||
+        registrarCorreoCambiado ||
+        consentimientoMarcado
+      );
+
+      btnVolver.disabled = formularioIniciado;
+    }
+
+    (function inicializarFormulario() {
+      intentarAutocompletarCorreo();
+      refrescarTextoCorreo();
+      actualizarEstadoBotonVolver();
+    })();
+
+    document.addEventListener("DOMContentLoaded", intentarAutocompletarCorreo);
+    window.addEventListener("focus", intentarAutocompletarCorreo);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        intentarAutocompletarCorreo();
+      }
+    });
+
+    function mostrarEstado(tipo, texto) {
+      const box = document.getElementById("estadoRegistro");
+      if (!box) return;
+      box.className = "status-msg " + tipo;
+      box.textContent = texto;
+    }
+
+    function mostrarTarjetaConfirmacion(email) {
+      const formEl = document.getElementById("registroForm");
+      const cardConfirmacion = document.getElementById("confirmacionRegistroCard");
+      const correoInfo = document.getElementById("correoRegistradoConfirmacion");
+
+      if (correoInfo) {
+        correoInfo.textContent = `Correo registrado y guardado: ${email}`;
+      }
+      if (formEl) {
+        formEl.style.display = "none";
+      }
+      if (cardConfirmacion) {
+        cardConfirmacion.classList.add("visible");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function enviarRegistro(e) {
+      e.preventDefault();
+
+      const correoEl = document.getElementById("correo");
+      const registrarCorreoEl = document.getElementById("registrarCorreo");
+      const nombreEl = document.getElementById("nombre");
+      const telefonoEl = document.getElementById("telefono");
+      const preguntasEl = document.getElementById("preguntas");
+      const consentimientoEl = document.getElementById("consentimiento");
+      const btnEnviar = document.getElementById("btnEnviar");
+      const btnVolver = document.getElementById("btnVolver");
+
+      const email = normalizarCorreo(correoEl ? correoEl.value : "");
+      const registrarCorreo = Boolean(registrarCorreoEl && registrarCorreoEl.checked);
+      const nombre = String(nombreEl ? nombreEl.value : "").trim();
+      const telefono = String(telefonoEl ? telefonoEl.value : "").trim();
+      const preguntas = String(preguntasEl ? preguntasEl.value : "").trim();
+      const consentimiento = Boolean(consentimientoEl && consentimientoEl.checked);
+
+      if (!esCorreoValido(email)) {
+        mostrarEstado("error", "Ingresa un correo electrónico válido.");
+        ToastShow("Ingresa un correo electrónico válido.", "error");
+        if (correoEl) correoEl.focus();
+        return;
+      }
+
+      if (!registrarCorreo) {
+        mostrarEstado("error", "Marca la casilla para registrar tu correo electrónico.");
+        ToastShow("Marca la casilla para registrar tu correo.", "error");
+        return;
+      }
+
+      if (!nombre) {
+        mostrarEstado("error", "El campo Nombre es obligatorio.");
+        ToastShow("El campo Nombre es obligatorio.", "error");
+        if (nombreEl) nombreEl.focus();
+        return;
+      }
+
+      if (!telefono) {
+        mostrarEstado("error", "El campo Número de teléfono es obligatorio.");
+        ToastShow("El campo Número de teléfono es obligatorio.", "error");
+        if (telefonoEl) telefonoEl.focus();
+        return;
+      }
+
+      if (!consentimiento) {
+        mostrarEstado("error", "Debes marcar 'Sí, Acepto' para continuar.");
+        ToastShow("Debes marcar 'Sí, Acepto' para continuar.", "error");
+        return;
+      }
+
+      registrarCorreoEnHistorial(email);
+
+      const payload = {
+        email: email,
+        registrarCorreo: registrarCorreo,
+        nombre: nombre,
+        telefono: telefono,
+        preguntas: preguntas,
+        consentimiento: consentimiento,
+        origen: "REGISTRO_COLUMBA_HTML"
+      };
+
+      if (btnEnviar) btnEnviar.disabled = true;
+      if (btnVolver) btnVolver.disabled = true;
+      mostrarEstado("ok", "Guardando tu registro...");
+      ToastShow("Guardando tu registro...", "info");
+
+      try {
+        await fetch(ENDPOINT_COLUMBA, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        const msgExito = "Registro completado. Ya puedes empezar a usar la aplicación hoy mismo sin necesidad de contactarme.";
+        mostrarEstado("ok", msgExito);
+        ToastShow("¡Registro completado con éxito!", "success");
+
+        mostrarTarjetaConfirmacion(email);
+
+        if (nombreEl) nombreEl.value = "";
+        if (telefonoEl) telefonoEl.value = "";
+        if (preguntasEl) preguntasEl.value = "";
+        if (consentimientoEl) consentimientoEl.checked = false;
+      } catch (err) {
+        const msgError = "Error de conexión al enviar el registro: " + (err && err.message ? err.message : err);
+        mostrarEstado("error", msgError);
+        ToastShow("Error de conexión al enviar el registro.", "error");
+      } finally {
+        if (btnEnviar) btnEnviar.disabled = false;
+        actualizarEstadoBotonVolver();
+      }
+    }
+
+    function volverAtras() {
+      const btnVolver = document.getElementById("btnVolver");
+      if (btnVolver && btnVolver.disabled) return;
+
+      if (window.history.length > 1) {
+        window.history.back();
+      }
+    }
+  </script>
+</body>
+
+</html>
