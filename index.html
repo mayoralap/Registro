@@ -401,22 +401,23 @@
     </form>
 
     <div id="confirmacionRegistroCard" class="card confirmacion-card">
-      <h2>✅ ¡Registro completado con éxito! 🎉 ¡Bienvenido!</h2>
+      <h2>✅ ¡Registro completado con éxito!</h2>
       <p>
-        <strong>Ya puedes empezar a usar la aplicación hoy mismo sin necesidad de contactarme.</strong> Tu registro y
-        aprobación de prueba están listos; sigue estos pasos para entrar:
+        Tu registro quedó guardado. <strong>Confirma tu registro por WhatsApp</strong> usando el botón de abajo: una vez que reciba tu mensaje y habilite tu correo, <strong>te enviaré por ese mismo medio el enlace para comenzar junto con la explicación</strong>.
       </p>
       <p id="correoRegistradoConfirmacion" class="field-help"></p>
-      <ol class="steps-list">
-        <li><strong>Acepta la invitación:</strong> Haz clic en el botón que dice <strong>"Become a tester"</strong> (o <strong>"Accept the invite"</strong>) para confirmar tu lugar en el grupo de prueba.</li>
-        <li><strong>Descarga la aplicación:</strong> En esa misma página, busca el enlace <strong>"Install the app on Google Play"</strong> (o <strong>"Download it on Google Play"</strong>) para bajarla. <em>(Si tarda un poco en aparecer activa, es normal).</em></li>
-        <li><strong>Inicia sesión:</strong> Abre la app ya instalada en tu celular e inicia sesión directamente con el correo que acabas de registrar.</li>
-      </ol>
+      <div class="actions-row">
+        <a id="btnEnviarWhatsApp" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+          <i class="fab fa-whatsapp"></i>
+          <span>Confirmar registro por WhatsApp</span>
+        </a>
+      </div>
     </div>
   </div>
 
   <script>
     const ENDPOINT_COLUMBA = "https://script.google.com/macros/s/AKfycbzik1lxLtXR8Sfqo_Y7MYKrr0mdSzFOYdFZmBZz1v0qeD9S0ICmfREAcK1hs-Srvxpl/exec";
+    const TELEFONO_WHATSAPP = '18632792446';
     const CLAVE_HISTORIAL_CORREOS = "CN_HISTORIAL_CORREOS_REGISTRO";
     const MAX_HISTORIAL_CORREOS = 8;
     const CLAVES_CORREO_LOCAL = [
@@ -428,6 +429,23 @@
       "email"
     ];
     let correoAutocompletadoInicial = "";
+
+    function construirUrlWhatsApp({ email, nombre, telefono, preguntas }) {
+
+  const mensaje = [
+    "Hola, confirmo mi registro en Columba Notebook Pro.",
+    "",
+    `Correo: ${email}`,
+    `Nombre: ${nombre}`,
+    `Teléfono: ${telefono}`,
+    preguntas ? `Pregunta/Sugerencia: ${preguntas}` : ""
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  return "https://wa.me/" + TELEFONO_WHATSAPP + "?text=" + encodeURIComponent(mensaje);
+}
+    
 
     function normalizarCorreo(valor) {
       return String(valor || "").trim().toLowerCase();
@@ -696,22 +714,30 @@
       box.textContent = texto;
     }
 
-    function mostrarTarjetaConfirmacion(email) {
+    function mostrarTarjetaConfirmacion(datosRegistro) {
       const formEl = document.getElementById("registroForm");
       const cardConfirmacion = document.getElementById("confirmacionRegistroCard");
       const correoInfo = document.getElementById("correoRegistradoConfirmacion");
+      const btnWhatsApp = document.getElementById("btnEnviarWhatsApp");
 
-      if (correoInfo) {
-        correoInfo.textContent = `Correo registrado y guardado: ${email}`;
+      const correoTexto = typeof datosRegistro === "string" ? datosRegistro : (datosRegistro && datosRegistro.email) || "";
+      if (correoInfo && correoTexto) {
+        correoInfo.textContent = `Correo registrado y guardado: ${correoTexto}`;
+      }
+      if (btnWhatsApp && typeof datosRegistro === "object" && datosRegistro) {
+        btnWhatsApp.href = construirUrlWhatsApp(datosRegistro);
       }
       if (formEl) {
-        formEl.style.display = "none";
+        formEl.style.setProperty("display", "none", "important");
       }
       if (cardConfirmacion) {
         cardConfirmacion.classList.add("visible");
+        cardConfirmacion.style.setProperty("display", "block", "important");
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+
+    
 
     async function enviarRegistro(e) {
       e.preventDefault();
@@ -792,7 +818,7 @@
         mostrarEstado("ok", msgExito);
         ToastShow("¡Registro completado con éxito!", "success");
 
-        mostrarTarjetaConfirmacion(email);
+        mostrarTarjetaConfirmacion(payload);
 
         if (nombreEl) nombreEl.value = "";
         if (telefonoEl) telefonoEl.value = "";
