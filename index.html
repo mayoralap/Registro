@@ -305,6 +305,12 @@
     .cn-toast-fallback.info {
       background-color: #512da8;
     }
+
+    .instruccion-importante {
+      color: #6b4fc2;
+      font-style: italic;
+      font-weight: 500;
+    }
   </style>
 </head>
 
@@ -316,9 +322,13 @@
       <div class="card card-header">
         <h1 class="registro-titulo">Registro a Columba Notebook Pro</h1>
         <p>
-          Completa este formulario para activar tu registro y aprobación de prueba en <strong>Columba Notebook Pro</strong>.
-          <strong>Puedes empezar a utilizar la aplicación hoy mismo sin necesidad de contactarme</strong>; una vez enviado
-          el formulario, ya podrás acceder a la prueba e iniciar sesión.
+          Completa este formulario para registrarte en
+          <strong>Columba Notebook Pro</strong>.
+          <span class="instruccion-importante">
+            Al finalizar, sigue las instrucciones de la pantalla de confirmación para
+            completar tu registro y recibir el enlace de acceso junto con la
+            información necesaria para comenzar.
+          </span>
         </p>
         <p class="required-note">* Indica que la pregunta es obligatoria</p>
       </div>
@@ -328,9 +338,9 @@
           <i class="fa-solid fa-envelope fa-icon-accent"></i>
           <span>Correo electrónico <span class="req-star">*</span></span>
         </label>
-        <input type="email" id="correo" name="correo" list="listaCorreosPrevios" autocomplete="email"
-          class="input-line" placeholder="Tu correo electrónico"
-          oninput="manejarEntradaCorreo()" onblur="guardarCorreoSiEsValido()" required>
+        <input type="email" id="correo" name="correo" list="listaCorreosPrevios" autocomplete="email" class="input-line"
+          placeholder="Tu correo electrónico" oninput="manejarEntradaCorreo()" onblur="guardarCorreoSiEsValido()"
+          required>
         <datalist id="listaCorreosPrevios"></datalist>
         <label class="checkbox-option" for="registrarCorreo">
           <input type="checkbox" id="registrarCorreo" name="registrarCorreo" checked>
@@ -350,7 +360,8 @@
           <i class="fa-solid fa-user fa-icon-accent"></i>
           <span>Nombre <span class="req-star">*</span></span>
         </label>
-        <input type="text" id="nombre" name="nombre" autocomplete="name" class="input-line" placeholder="Tu respuesta" required>
+        <input type="text" id="nombre" name="nombre" autocomplete="name" class="input-line" placeholder="Tu respuesta"
+          required>
       </div>
 
       <div class="card">
@@ -360,7 +371,8 @@
         </label>
         <span class="field-help">Usado exclusivamente para identificar tu país mediante el prefijo internacional y, si
           es necesario, contactarte. No será compartido.</span>
-        <input type="tel" id="telefono" name="telefono" autocomplete="tel" class="input-line" placeholder="Tu respuesta" required>
+        <input type="tel" id="telefono" name="telefono" autocomplete="tel" class="input-line" placeholder="Tu respuesta"
+          required>
       </div>
 
       <div class="card">
@@ -401,11 +413,33 @@
     </form>
 
     <div id="confirmacionRegistroCard" class="card confirmacion-card">
-      <h2>✅ ¡Registro completado con éxito!</h2>
+      <h2>✅ ¡Registro recibido correctamente!</h2>
+
       <p>
-        Tu registro quedó guardado. <strong>Confirma tu registro por WhatsApp</strong> usando el botón de abajo: una vez que reciba tu mensaje y habilite tu correo, <strong>te enviaré por ese mismo medio el enlace para comenzar junto con la explicación</strong>.
+        Gracias por registrarte en <strong>Columba Notebook Pro</strong>.
       </p>
+
+      <p class="instruccion-importante">
+        Solo queda un último paso para completar tu registro.
+      </p>
+
+      <ul class="steps-list">
+        <li>
+          Pulsa el botón <strong>"Confirmar registro por WhatsApp"</strong>.
+        </li>
+        <li>
+          Se abrirá WhatsApp con un mensaje preparado automáticamente.
+        </li>
+        <li>
+          Envía ese mensaje sin modificarlo para que podamos identificar tu solicitud.
+        </li>
+        <li>
+          Una vez validado tu registro, recibirás el enlace de acceso y las instrucciones necesarias para comenzar.
+        </li>
+      </ul>
+
       <p id="correoRegistradoConfirmacion" class="field-help"></p>
+
       <div class="actions-row">
         <a id="btnEnviarWhatsApp" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
           <i class="fab fa-whatsapp"></i>
@@ -432,20 +466,20 @@
 
     function construirUrlWhatsApp({ email, nombre, telefono, preguntas }) {
 
-  const mensaje = [
-    "Hola, confirmo mi registro en Columba Notebook Pro.",
-    "",
-    `Correo: ${email}`,
-    `Nombre: ${nombre}`,
-    `Teléfono: ${telefono}`,
-    preguntas ? `Pregunta/Sugerencia: ${preguntas}` : ""
-  ]
-    .filter(Boolean)
-    .join("\n");
+      const mensaje = [
+        "Hola, confirmo mi registro en Columba Notebook Pro.",
+        "",
+        `Correo: ${email}`,
+        `Nombre: ${nombre}`,
+        `Teléfono: ${telefono}`,
+        preguntas ? `Pregunta/Sugerencia: ${preguntas}` : ""
+      ]
+        .filter(Boolean)
+        .join("\n");
 
-  return "https://wa.me/" + TELEFONO_WHATSAPP + "?text=" + encodeURIComponent(mensaje);
-}
-    
+      return "https://wa.me/" + TELEFONO_WHATSAPP + "?text=" + encodeURIComponent(mensaje);
+    }
+
 
     function normalizarCorreo(valor) {
       return String(valor || "").trim().toLowerCase();
@@ -737,7 +771,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    
+
 
     async function enviarRegistro(e) {
       e.preventDefault();
