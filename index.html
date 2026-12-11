@@ -7,6 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Registro a Columba Notebook Pro</title>
 
+  <base target="_top">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <style>
@@ -235,16 +236,6 @@
       background-color: var(--accent-dark);
     }
 
-    .btn-back {
-      background-color: #ffffff;
-      color: var(--text-main);
-      border: 1px solid var(--border-light);
-    }
-
-    .btn-back:hover:not(:disabled) {
-      background-color: #f8f9fa;
-    }
-
     .status-msg {
       margin-top: 14px;
       padding: 12px 14px;
@@ -342,8 +333,7 @@
           oninput="manejarEntradaCorreo()" onblur="guardarCorreoSiEsValido()" required>
         <datalist id="listaCorreosPrevios"></datalist>
         <label class="checkbox-option" for="registrarCorreo">
-          <input type="checkbox" id="registrarCorreo" name="registrarCorreo" checked
-            onchange="actualizarEstadoBotonVolver()">
+          <input type="checkbox" id="registrarCorreo" name="registrarCorreo" checked>
           <span id="labelRegistrarCorreo">Registrar este correo como el correo que se incluirá al enviar mi
             respuesta</span>
         </label>
@@ -360,8 +350,7 @@
           <i class="fa-solid fa-user fa-icon-accent"></i>
           <span>Nombre <span class="req-star">*</span></span>
         </label>
-        <input type="text" id="nombre" name="nombre" autocomplete="name" class="input-line" placeholder="Tu respuesta"
-          oninput="actualizarEstadoBotonVolver()" required>
+        <input type="text" id="nombre" name="nombre" autocomplete="name" class="input-line" placeholder="Tu respuesta" required>
       </div>
 
       <div class="card">
@@ -371,14 +360,12 @@
         </label>
         <span class="field-help">Usado exclusivamente para identificar tu país mediante el prefijo internacional y, si
           es necesario, contactarte. No será compartido.</span>
-        <input type="tel" id="telefono" name="telefono" autocomplete="tel" class="input-line" placeholder="Tu respuesta"
-          oninput="actualizarEstadoBotonVolver()" required>
+        <input type="tel" id="telefono" name="telefono" autocomplete="tel" class="input-line" placeholder="Tu respuesta" required>
       </div>
 
       <div class="card">
         <label for="preguntas" class="field-label">❓ ¿Tienes alguna pegunta o sugerencias?</label>
-        <input type="text" id="preguntas" name="preguntas" class="input-line" placeholder="Tu respuesta"
-          oninput="actualizarEstadoBotonVolver()">
+        <input type="text" id="preguntas" name="preguntas" class="input-line" placeholder="Tu respuesta">
       </div>
 
       <div class="card">
@@ -398,7 +385,7 @@
             venderse con terceros.</li>
         </ul>
         <label class="checkbox-option" for="consentimiento">
-          <input type="checkbox" id="consentimiento" name="consentimiento" onchange="actualizarEstadoBotonVolver()" required>
+          <input type="checkbox" id="consentimiento" name="consentimiento" required>
           <span>Sí, Acepto</span>
         </label>
       </div>
@@ -407,10 +394,6 @@
         <button type="submit" id="btnEnviar" class="btn btn-submit">
           <i class="fas fa-paper-plane"></i>
           <span>Enviar</span>
-        </button>
-        <button type="button" id="btnVolver" class="btn btn-back" onclick="volverAtras()">
-          <i class="fas fa-arrow-left"></i>
-          <span>Volver</span>
         </button>
       </div>
 
@@ -618,7 +601,6 @@
 
       correoAutocompletadoInicial = limpio;
       refrescarTextoCorreo();
-      actualizarEstadoBotonVolver();
       return true;
     }
 
@@ -644,7 +626,6 @@
 
     function manejarEntradaCorreo() {
       refrescarTextoCorreo();
-      actualizarEstadoBotonVolver();
       guardarCorreoSiEsValido();
     }
 
@@ -695,36 +676,9 @@
         : "Registrar este correo como el correo que se incluirá al enviar mi respuesta";
     }
 
-    function actualizarEstadoBotonVolver() {
-      const btnVolver = document.getElementById("btnVolver");
-      if (!btnVolver) return;
-
-      const correoVal = normalizarCorreo((document.getElementById("correo") || {}).value);
-      const correoModificado = correoVal !== normalizarCorreo(correoAutocompletadoInicial);
-      const nombreVal = String((document.getElementById("nombre") || {}).value || "").trim();
-      const telefonoVal = String((document.getElementById("telefono") || {}).value || "").trim();
-      const preguntasVal = String((document.getElementById("preguntas") || {}).value || "").trim();
-      const registrarCorreoMarcado = Boolean((document.getElementById("registrarCorreo") || {}).checked);
-      const consentimientoMarcado = Boolean((document.getElementById("consentimiento") || {}).checked);
-
-      const registrarCorreoCambiado = !registrarCorreoMarcado;
-
-      const formularioIniciado = Boolean(
-        correoModificado ||
-        nombreVal ||
-        telefonoVal ||
-        preguntasVal ||
-        registrarCorreoCambiado ||
-        consentimientoMarcado
-      );
-
-      btnVolver.disabled = formularioIniciado;
-    }
-
     (function inicializarFormulario() {
       intentarAutocompletarCorreo();
       refrescarTextoCorreo();
-      actualizarEstadoBotonVolver();
     })();
 
     document.addEventListener("DOMContentLoaded", intentarAutocompletarCorreo);
@@ -769,7 +723,6 @@
       const preguntasEl = document.getElementById("preguntas");
       const consentimientoEl = document.getElementById("consentimiento");
       const btnEnviar = document.getElementById("btnEnviar");
-      const btnVolver = document.getElementById("btnVolver");
 
       const email = normalizarCorreo(correoEl ? correoEl.value : "");
       const registrarCorreo = Boolean(registrarCorreoEl && registrarCorreoEl.checked);
@@ -824,7 +777,6 @@
       };
 
       if (btnEnviar) btnEnviar.disabled = true;
-      if (btnVolver) btnVolver.disabled = true;
       mostrarEstado("ok", "Guardando tu registro...");
       ToastShow("Guardando tu registro...", "info");
 
@@ -852,16 +804,6 @@
         ToastShow("Error de conexión al enviar el registro.", "error");
       } finally {
         if (btnEnviar) btnEnviar.disabled = false;
-        actualizarEstadoBotonVolver();
-      }
-    }
-
-    function volverAtras() {
-      const btnVolver = document.getElementById("btnVolver");
-      if (btnVolver && btnVolver.disabled) return;
-
-      if (window.history.length > 1) {
-        window.history.back();
       }
     }
   </script>
