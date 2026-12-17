@@ -518,11 +518,14 @@ h2.registro-titulo.text-info {
       function obtenerCorreoGuardado() {
         let errCtx = {};
         let cnCtx = {};
-        try { errCtx = JSON.parse(sessionStorage.getItem("CN_ERROR_CONTEXT") || "{}") || {}; } catch (_) { }
-        try { cnCtx = JSON.parse(sessionStorage.getItem("CN_CONTEXT") || "{}") || {}; } catch (_) { }
+        try { errCtx = JSON.parse(localStorage.getItem("CN_ERROR_CONTEXT") || sessionStorage.getItem("CN_ERROR_CONTEXT") || "{}") || {}; } catch (_) { }
+        try { cnCtx = JSON.parse(localStorage.getItem("CN_CONTEXT") || sessionStorage.getItem("CN_CONTEXT") || "{}") || {}; } catch (_) { }
 
         const candidatos = [
+          localStorage.getItem("CN_PLANES_EMAIL"),
           sessionStorage.getItem("CN_PLANES_EMAIL"),
+          localStorage.getItem("userEmail"),
+          localStorage.getItem("email"),
           errCtx.userEmail,
           errCtx.email,
           cnCtx.userEmail,
@@ -530,7 +533,7 @@ h2.registro-titulo.text-info {
         ];
 
         for (let i = 0; i < candidatos.length; i++) {
-          const val = String(candidatos[i] || "").trim();
+          const val = String(candidatos[i] || "").trim().toLowerCase();
           if (validarFormatoCorreo(val)) return val;
         }
         return "";
@@ -643,6 +646,7 @@ h2.registro-titulo.text-info {
         }
 
         try {
+          localStorage.setItem("CN_PLANES_EMAIL", email);
           sessionStorage.setItem("CN_PLANES_EMAIL", email);
         } catch (_) { }
 
