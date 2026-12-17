@@ -20,6 +20,8 @@
       --text-main: #202124;
       --text-muted: #5f6368;
       --danger: #d93025;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #1da851;
     }
 
     body {
@@ -27,13 +29,25 @@
       margin: 0;
       background-color: var(--bg-page);
       color: var(--text-main);
-      padding: 20px 12px 36px 12px;
+      padding: 16px 10px 30px 10px;
       box-sizing: border-box;
     }
 
     .form-wrapper {
       max-width: 640px;
       margin: 0 auto;
+    }
+
+    .top-contact-note {
+      background-color: #fff8e1;
+      border: 1px solid #f9ab00;
+      color: #5c3c00;
+      border-radius: 6px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      line-height: 1.35;
     }
 
     .top-banner {
@@ -46,8 +60,8 @@
       background-color: var(--card-bg);
       border: 1px solid var(--border-light);
       border-radius: 8px;
-      padding: 20px;
-      margin-top: 12px;
+      padding: 18px;
+      margin-top: 10px;
       box-sizing: border-box;
     }
 
@@ -57,12 +71,26 @@
       border-top-right-radius: 0;
     }
 
+    .integrity-title-red {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      color: var(--danger);
+      text-align: center;
+      line-height: 1.35;
+    }
+
     h1.registro-titulo {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 600;
-      margin: 0 0 12px 0;
+      margin: 0 0 10px 0;
       color: var(--text-main);
       text-align: center;
+    }
+
+    .registro-titulo.text-info,
+    h1.registro-titulo.text-info {
+      color: #0dcaf0;
     }
 
     h2 {
@@ -90,7 +118,7 @@
       background-color: var(--card-bg);
       border: 1px solid var(--border-light);
       border-radius: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
       overflow: hidden;
     }
 
@@ -104,8 +132,8 @@
     }
 
     .section-subtitle {
-      padding: 14px 20px;
-      font-size: 0.96rem;
+      padding: 12px 18px;
+      font-size: 0.94rem;
       font-weight: 500;
       color: var(--text-main);
       line-height: 1.4;
@@ -236,6 +264,15 @@
       background-color: var(--accent-dark);
     }
 
+    .btn-whatsapp {
+      background-color: var(--whatsapp);
+      color: #ffffff;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-dark);
+    }
+
     .status-msg {
       margin-top: 14px;
       padding: 12px 14px;
@@ -316,14 +353,20 @@
 
 <body>
   <div class="form-wrapper">
+    <div class="top-contact-note">
+      <strong>Nota:</strong> El contacto más rápido es a través de <strong>WhatsApp o mensajería</strong>.
+    </div>
+
     <div class="top-banner"></div>
 
     <form id="registroForm" onsubmit="enviarRegistro(event)" novalidate>
       <div class="card card-header">
-        <h1 class="registro-titulo">Registro a Columba Notebook Pro</h1>
+        <p class="integrity-title-red">
+          ¡IMPORTANTE! La integridad de tus datos es fundamental para activar tu acceso.
+        </p>
+        <h1 class="registro-titulo text-info">Registro a Columba Notebook Pro</h1>
         <p>
-          Completa este formulario para registrarte en
-          <strong>Columba Notebook Pro</strong>.
+          Prueba la aplicación por <strong>30 días gratis</strong> y decide después si te suscribes a un plan.
           <span class="instruccion-importante">
             Al finalizar, sigue las instrucciones de la pantalla de confirmación para
             completar tu registro y recibir el enlace de acceso junto con la
@@ -369,14 +412,15 @@
           <i class="fa-solid fa-phone fa-icon-accent"></i>
           <span>Número de teléfono <span class="req-star">*</span></span>
         </label>
-        <span class="field-help">Usado exclusivamente para identificar tu país mediante el prefijo internacional y, si
-          es necesario, contactarte. No será compartido.</span>
-        <input type="tel" id="telefono" name="telefono" autocomplete="tel" class="input-line" placeholder="Tu respuesta"
-          required>
+        <span class="field-help">Solo números, mínimo 8 dígitos (sin necesidad de poner el 1). Usado para contactarte
+          por WhatsApp o mensajería. No será compartido.</span>
+        <input type="tel" id="telefono" name="telefono" inputmode="tel" pattern="[0-9]{8,15}" autocomplete="tel"
+          class="input-line" placeholder="Solo números (mín. 8 dígitos)" oninput="soloNumerosTelefono(this)"
+          onpaste="manejarPegadoTelefono(event)" required>
       </div>
 
       <div class="card">
-        <label for="preguntas" class="field-label">❓ ¿Tienes alguna pegunta o sugerencias?</label>
+        <label for="preguntas" class="field-label">❓ ¿Tienes alguna pregunta o sugerencia?</label>
         <input type="text" id="preguntas" name="preguntas" class="input-line" placeholder="Tu respuesta">
       </div>
 
@@ -391,7 +435,7 @@
         <span class="field-help">Al hacer clic en "Sí, Acepto", usted confirma que:</span>
         <ul class="consent-list">
           <li>Ha tenido la oportunidad de revisar los documentos asociados en la plataforma.</li>
-          <li>Acepta que el servicio valida su sesión mediante su correo electrónico y acceso autoizado para verificar
+          <li>Acepta que el servicio valida su sesión mediante su correo electrónico y acceso autorizado para verificar
             su estatus de usuario Pro o membresía activa.</li>
           <li>Reconoce que sus datos e información operativa se mantienen estrictamente privados, sin compartirse ni
             venderse con terceros.</li>
@@ -416,25 +460,22 @@
       <h2>✅ ¡Registro recibido correctamente!</h2>
 
       <p>
-        Gracias por registrarte en <strong>Columba Notebook Pro</strong>.
+        Gracias por registrarte en <strong>Columba Notebook Pro</strong>. Tienes <strong>30 días de prueba gratis</strong> y después decides si deseas suscribirte a un plan.
       </p>
 
       <p class="instruccion-importante">
-        Solo queda un último paso para completar tu registro.
+        Próximos pasos para activar tu acceso:
       </p>
 
       <ul class="steps-list">
         <li>
-          Pulsa el botón <strong>"Confirmar registro por WhatsApp"</strong>.
+          <strong>Revisa este HTML y las instrucciones</strong> en pantalla para aceptar la prueba y descargar desde <strong>Google Play Store</strong>.
         </li>
         <li>
-          Se abrirá WhatsApp con un mensaje preparado automáticamente.
+          <strong>Te contactaremos</strong> al confirmar tu alta en la lista de pruebas. Para una respuesta más rápida, el contacto es por <strong>WhatsApp o mensajería</strong>.
         </li>
         <li>
-          Envía ese mensaje sin modificarlo para que podamos identificar tu solicitud.
-        </li>
-        <li>
-          Una vez validado tu registro, recibirás el enlace de acceso y las instrucciones necesarias para comenzar.
+          Pulsa <strong>"Confirmar registro por WhatsApp"</strong> y envía el mensaje preparado sin modificarlo para que identifiquemos tu solicitud más rápido.
         </li>
       </ul>
 
@@ -451,9 +492,12 @@
 
   <script>
     const ENDPOINT_COLUMBA = "https://script.google.com/macros/s/AKfycbzik1lxLtXR8Sfqo_Y7MYKrr0mdSzFOYdFZmBZz1v0qeD9S0ICmfREAcK1hs-Srvxpl/exec";
-    const TELEFONO_WHATSAPP = '18632792446';
+    const TELEFONO_WHATSAPP = "18632792446";
     const CLAVE_HISTORIAL_CORREOS = "CN_HISTORIAL_CORREOS_REGISTRO";
     const MAX_HISTORIAL_CORREOS = 8;
+    const MIN_DIGITOS_TELEFONO = 8;
+    const MAX_DIGITOS_TELEFONO = 15;
+    const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
     const CLAVES_CORREO_LOCAL = [
       "CN_USER_EMAIL",
       "CN_TESTER_EMAIL",
@@ -464,10 +508,38 @@
     ];
     let correoAutocompletadoInicial = "";
 
-    function construirUrlWhatsApp({ email, nombre, telefono, preguntas }) {
+    function extraerDigitosTelefono(valor) {
+      return String(valor || "").replace(/\D+/g, "");
+    }
 
+    function soloNumerosTelefono(inputEl) {
+      if (!inputEl) return;
+      const limpios = extraerDigitosTelefono(inputEl.value).slice(0, MAX_DIGITOS_TELEFONO);
+      if (inputEl.value !== limpios) {
+        inputEl.value = limpios;
+      }
+    }
+
+    function manejarPegadoTelefono(event) {
+      event.preventDefault();
+      const textoPegado = (event.clipboardData || window.clipboardData || { getData: () => "" }).getData("text");
+      const limpios = extraerDigitosTelefono(textoPegado);
+      const inputEl = event.target;
+      if (!inputEl) return;
+      const inicio = inputEl.selectionStart || 0;
+      const fin = inputEl.selectionEnd || 0;
+      const actual = String(inputEl.value || "");
+      inputEl.value = extraerDigitosTelefono(actual.slice(0, inicio) + limpios + actual.slice(fin)).slice(0, MAX_DIGITOS_TELEFONO);
+    }
+
+    function esTelefonoValido(valor) {
+      const digitos = extraerDigitosTelefono(valor);
+      return digitos.length >= MIN_DIGITOS_TELEFONO && digitos.length <= MAX_DIGITOS_TELEFONO;
+    }
+
+    function construirUrlWhatsApp({ email, nombre, telefono, preguntas }) {
       const mensaje = [
-        "Hola, confirmo mi registro en Columba Notebook Pro.",
+        "Hola, confirmo mi registro en Columba Notebook Pro (30 días gratis).",
         "",
         `Correo: ${email}`,
         `Nombre: ${nombre}`,
@@ -480,13 +552,12 @@
       return "https://wa.me/" + TELEFONO_WHATSAPP + "?text=" + encodeURIComponent(mensaje);
     }
 
-
     function normalizarCorreo(valor) {
       return String(valor || "").trim().toLowerCase();
     }
 
     function esCorreoValido(valor) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizarCorreo(valor));
+      return EMAIL_REGEX.test(normalizarCorreo(valor));
     }
 
     function extraerCorreoRecursivo(dato) {
@@ -771,8 +842,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-
-
     async function enviarRegistro(e) {
       e.preventDefault();
 
@@ -787,7 +856,7 @@
       const email = normalizarCorreo(correoEl ? correoEl.value : "");
       const registrarCorreo = Boolean(registrarCorreoEl && registrarCorreoEl.checked);
       const nombre = String(nombreEl ? nombreEl.value : "").trim();
-      const telefono = String(telefonoEl ? telefonoEl.value : "").trim();
+      const telefono = extraerDigitosTelefono(telefonoEl ? telefonoEl.value : "");
       const preguntas = String(preguntasEl ? preguntasEl.value : "").trim();
       const consentimiento = Boolean(consentimientoEl && consentimientoEl.checked);
 
@@ -811,9 +880,9 @@
         return;
       }
 
-      if (!telefono) {
-        mostrarEstado("error", "El campo Número de teléfono es obligatorio.");
-        ToastShow("El campo Número de teléfono es obligatorio.", "error");
+      if (!esTelefonoValido(telefono)) {
+        mostrarEstado("error", `Ingresa un número de teléfono válido con solo números (mínimo ${MIN_DIGITOS_TELEFONO}).`);
+        ToastShow(`El teléfono debe tener al menos ${MIN_DIGITOS_TELEFONO} números.`, "error");
         if (telefonoEl) telefonoEl.focus();
         return;
       }
@@ -831,6 +900,8 @@
         registrarCorreo: registrarCorreo,
         nombre: nombre,
         telefono: telefono,
+        telefonoLimpio: telefono,
+        pruebaGratisDias: 30,
         preguntas: preguntas,
         consentimiento: consentimiento,
         origen: "REGISTRO_COLUMBA_HTML"
@@ -848,7 +919,7 @@
           body: JSON.stringify(payload)
         });
 
-        const msgExito = "Registro completado. Ya puedes empezar a usar la aplicación hoy mismo sin necesidad de contactarme.";
+        const msgExito = "Registro recibido. Sigue las instrucciones para confirmar por WhatsApp y recibir tu enlace de acceso.";
         mostrarEstado("ok", msgExito);
         ToastShow("¡Registro completado con éxito!", "success");
 
