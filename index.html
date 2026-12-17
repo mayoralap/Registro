@@ -360,134 +360,172 @@
     <div class="top-banner"></div>
 
     <form id="registroForm" onsubmit="enviarRegistro(event)" novalidate>
-      <div class="card card-header">
-        <p class="integrity-title-red">
-          ¡IMPORTANTE! La integridad de tus datos es fundamental para activar tu acceso.
-        </p>
-        <h1 class="registro-titulo text-info">Registro a Columba Notebook Pro</h1>
+      <<div class="card card-header">
+
+        <h1 class="registro-titulo text-info">
+          <i class="fa-solid fa-dove fa-flip-horizontal"
+            style="color: #00bcd4; font-size: 2.5rem; vertical-align: middle; margin-right: 8px;">
+          </i>
+          ¡Bienvenido a Columba Notebook Pro!
+        </h1>
+
+        <h2 style="text-align: center;">
+          Tu palomar, organizado. Tu pasión, bajo control.
+        </h2>
+
         <p>
-          Prueba la aplicación por <strong>30 días gratis</strong> y decide después si te suscribes a un plan.
-          <span class="instruccion-importante">
-            Al finalizar, sigue las instrucciones de la pantalla de confirmación para
-            completar tu registro y recibir el enlace de acceso junto con la
-            información necesaria para comenzar.
-          </span>
+          Descubre una nueva forma de gestionar tus palomas,
+          llevar el control de la reproducción, consultar
+          genealogías y organizar toda la información de
+          tu palomar en un solo lugar.
         </p>
-        <p class="required-note">* Indica que la pregunta es obligatoria</p>
-      </div>
 
-      <div class="card">
-        <label for="correo" class="field-label">
-          <i class="fa-solid fa-envelope fa-icon-accent"></i>
-          <span>Correo electrónico <span class="req-star">*</span></span>
-        </label>
-        <input type="email" id="correo" name="correo" list="listaCorreosPrevios" autocomplete="email" class="input-line"
-          placeholder="Tu correo electrónico" oninput="manejarEntradaCorreo()" onblur="guardarCorreoSiEsValido()"
-          required>
-        <datalist id="listaCorreosPrevios"></datalist>
-        <label class="checkbox-option" for="registrarCorreo">
-          <input type="checkbox" id="registrarCorreo" name="registrarCorreo" checked>
-          <span id="labelRegistrarCorreo">Registrar este correo como el correo que se incluirá al enviar mi
-            respuesta</span>
-        </label>
-      </div>
-
-      <div class="section-box">
-        <div class="section-title-bar">DATOS DE CONTACTO</div>
-        <div class="section-subtitle">Obtener la Aplicación Agenda Electrónica de gestión de Palomar y la etapa de
-          Conquista</div>
-      </div>
-
-      <div class="card">
-        <label for="nombre" class="field-label">
-          <i class="fa-solid fa-user fa-icon-accent"></i>
-          <span>Nombre <span class="req-star">*</span></span>
-        </label>
-        <input type="text" id="nombre" name="nombre" autocomplete="name" class="input-line" placeholder="Tu respuesta"
-          required>
-      </div>
-
-      <div class="card">
-        <label for="telefono" class="field-label">
-          <i class="fa-solid fa-phone fa-icon-accent"></i>
-          <span>Número de teléfono <span class="req-star">*</span></span>
-        </label>
-        <span class="field-help">Solo números, mínimo 8 dígitos (sin necesidad de poner el 1). Usado para contactarte
-          por WhatsApp o mensajería. No será compartido.</span>
-        <input type="tel" id="telefono" name="telefono" inputmode="tel" pattern="[0-9]{8,15}" autocomplete="tel"
-          class="input-line" placeholder="Solo números (mín. 8 dígitos)" oninput="soloNumerosTelefono(this)"
-          onpaste="manejarPegadoTelefono(event)" required>
-      </div>
-
-      <div class="card">
-        <label for="preguntas" class="field-label">❓ ¿Tienes alguna pregunta o sugerencia?</label>
-        <input type="text" id="preguntas" name="preguntas" class="input-line" placeholder="Tu respuesta">
-      </div>
-
-      <div class="card">
-        <div class="field-label">📝 Registro y Consentimiento para el Tratamiento de Datos <span
-            class="req-star">*</span></div>
         <p>
-          He leído y doy mi consentimiento para la recopilación y tratamiento de mis datos conforme a los
-          <strong>Términos del Servicio</strong> y la <strong>Política de Privacidad</strong> disponibles en el sitio
-          oficial Columba Notebook Pro.
+          🎁 <strong>¡Disfruta de 30 días GRATIS!</strong>
         </p>
-        <span class="field-help">Al hacer clic en "Sí, Acepto", usted confirma que:</span>
-        <ul class="consent-list">
-          <li>Ha tenido la oportunidad de revisar los documentos asociados en la plataforma.</li>
-          <li>Acepta que el servicio valida su sesión mediante su correo electrónico y acceso autorizado para verificar
-            su estatus de usuario Pro o membresía activa.</li>
-          <li>Reconoce que sus datos e información operativa se mantienen estrictamente privados, sin compartirse ni
-            venderse con terceros.</li>
-        </ul>
-        <label class="checkbox-option" for="consentimiento">
-          <input type="checkbox" id="consentimiento" name="consentimiento" required>
-          <span>Sí, Acepto</span>
-        </label>
-      </div>
 
-      <div class="actions-row">
-        <button type="submit" id="btnEnviar" class="btn btn-submit">
-          <i class="fas fa-paper-plane"></i>
-          <span>Enviar</span>
-        </button>
-      </div>
+        <p>
+          Conoce todas las ventajas de
+          <strong>Columba Notebook Pro</strong> y, al finalizar
+          tu prueba, decide si deseas continuar con uno
+          de nuestros planes de suscripción.
+        </p>
 
-      <div id="estadoRegistro" class="status-msg"></div>
-    </form>
+        <p>
+          <strong>
+            ¡Regístrate hoy y comienza una nueva experiencia
+            en la colombofilia!
+          </strong>
+        </p>
 
-    <div id="confirmacionRegistroCard" class="card confirmacion-card">
-      <h2>✅ ¡Registro recibido correctamente!</h2>
+        <p class="instruccion-importante">
+          Al finalizar, sigue las instrucciones de la pantalla
+          de confirmación para completar tu registro y recibir
+          el enlace de acceso junto con la información
+          necesaria para comenzar.
+        </p>
 
-      <p>
-        Gracias por registrarte en <strong>Columba Notebook Pro</strong>. Tienes <strong>30 días de prueba gratis</strong> y después decides si deseas suscribirte a un plan.
-      </p>
+        <p class="required-note">
+          * Indica que la pregunta es obligatoria
+        </p>
 
-      <p class="instruccion-importante">
-        Próximos pasos para activar tu acceso:
-      </p>
+  </div>
 
-      <ul class="steps-list">
-        <li>
-          <strong>Revisa este HTML y las instrucciones</strong> en pantalla para aceptar la prueba y descargar desde <strong>Google Play Store</strong>.
-        </li>
-        <li>
-          <strong>Te contactaremos</strong> al confirmar tu alta en la lista de pruebas. Para una respuesta más rápida, el contacto es por <strong>WhatsApp o mensajería</strong>.
-        </li>
-        <li>
-          Pulsa <strong>"Confirmar registro por WhatsApp"</strong> y envía el mensaje preparado sin modificarlo para que identifiquemos tu solicitud más rápido.
-        </li>
-      </ul>
+  <div class="card">
+    <label for="correo" class="field-label">
+      <i class="fa-solid fa-envelope fa-icon-accent"></i>
+      <span>Correo electrónico <span class="req-star">*</span></span>
+    </label>
+    <input type="email" id="correo" name="correo" list="listaCorreosPrevios" autocomplete="email" class="input-line"
+      placeholder="Tu correo electrónico" oninput="manejarEntradaCorreo()" onblur="guardarCorreoSiEsValido()" required>
+    <datalist id="listaCorreosPrevios"></datalist>
+    <label class="checkbox-option" for="registrarCorreo">
+      <input type="checkbox" id="registrarCorreo" name="registrarCorreo" checked>
+      <span id="labelRegistrarCorreo">Registrar este correo como el correo que se incluirá al enviar mi
+        respuesta</span>
+    </label>
+  </div>
 
-      <p id="correoRegistradoConfirmacion" class="field-help"></p>
+  <div class="section-box">
+    <div class="section-title-bar">DATOS DE CONTACTO</div>
+    <div class="section-subtitle">Obtener la Aplicación Agenda Electrónica de gestión de Palomar y la etapa de
+      Conquista</div>
+  </div>
 
-      <div class="actions-row">
-        <a id="btnEnviarWhatsApp" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-          <i class="fab fa-whatsapp"></i>
-          <span>Confirmar registro por WhatsApp</span>
-        </a>
-      </div>
+  <div class="card">
+    <label for="nombre" class="field-label">
+      <i class="fa-solid fa-user fa-icon-accent"></i>
+      <span>Nombre <span class="req-star">*</span></span>
+    </label>
+    <input type="text" id="nombre" name="nombre" autocomplete="name" class="input-line" placeholder="Tu respuesta"
+      required>
+  </div>
+
+  <div class="card">
+    <label for="telefono" class="field-label">
+      <i class="fa-solid fa-phone fa-icon-accent"></i>
+      <span>Número de teléfono <span class="req-star">*</span></span>
+    </label>
+    <span class="field-help">Solo números, mínimo 8 dígitos (sin necesidad de poner el 1). Usado para contactarte
+      por WhatsApp o mensajería. No será compartido.</span>
+    <input type="tel" id="telefono" name="telefono" inputmode="tel" pattern="[0-9]{8,15}" autocomplete="tel"
+      class="input-line" placeholder="Solo números (mín. 8 dígitos)" oninput="soloNumerosTelefono(this)"
+      onpaste="manejarPegadoTelefono(event)" required>
+  </div>
+
+  <div class="card">
+    <label for="preguntas" class="field-label">❓ ¿Tienes alguna pregunta o sugerencia?</label>
+    <input type="text" id="preguntas" name="preguntas" class="input-line" placeholder="Tu respuesta">
+  </div>
+
+  <div class="card">
+    <div class="field-label">📝 Registro y Consentimiento para el Tratamiento de Datos <span class="req-star">*</span>
     </div>
+    <p>
+      He leído y doy mi consentimiento para la recopilación y tratamiento de mis datos conforme a los
+      <strong>Términos del Servicio</strong> y la <strong>Política de Privacidad</strong> disponibles en el sitio
+      oficial Columba Notebook Pro.
+    </p>
+    <span class="field-help">Al hacer clic en "Sí, Acepto", usted confirma que:</span>
+    <ul class="consent-list">
+      <li>Ha tenido la oportunidad de revisar los documentos asociados en la plataforma.</li>
+      <li>Acepta que el servicio valida su sesión mediante su correo electrónico y acceso autorizado para verificar
+        su estatus de usuario Pro o membresía activa.</li>
+      <li>Reconoce que sus datos e información operativa se mantienen estrictamente privados, sin compartirse ni
+        venderse con terceros.</li>
+    </ul>
+    <label class="checkbox-option" for="consentimiento">
+      <input type="checkbox" id="consentimiento" name="consentimiento" required>
+      <span>Sí, Acepto</span>
+    </label>
+  </div>
+
+  <div class="actions-row">
+    <button type="submit" id="btnEnviar" class="btn btn-submit">
+      <i class="fas fa-paper-plane"></i>
+      <span>Enviar</span>
+    </button>
+  </div>
+
+  <div id="estadoRegistro" class="status-msg"></div>
+  </form>
+
+  <div id="confirmacionRegistroCard" class="card confirmacion-card">
+    <h2>✅ ¡Registro recibido correctamente!</h2>
+
+    <p>
+      Gracias por registrarte en <strong>Columba Notebook Pro</strong>. Tienes <strong>30 días de prueba gratis</strong>
+      y después decides si deseas suscribirte a un plan.
+    </p>
+
+    <p class="instruccion-importante">
+      Próximos pasos para activar tu acceso:
+    </p>
+
+    <ul class="steps-list">
+      <li>
+        <strong>Revisa este HTML y las instrucciones</strong> en pantalla para aceptar la prueba y descargar desde
+        <strong>Google Play Store</strong>.
+      </li>
+      <li>
+        <strong>Te contactaremos</strong> al confirmar tu alta en la lista de pruebas. Para una respuesta más rápida, el
+        contacto es por <strong>WhatsApp o mensajería</strong>.
+      </li>
+      <li>
+        Pulsa <strong>"Confirmar registro por WhatsApp"</strong> y envía el mensaje preparado sin modificarlo para que
+        identifiquemos tu solicitud más rápido.
+      </li>
+    </ul>
+
+    <p id="correoRegistradoConfirmacion" class="field-help"></p>
+
+    <div class="actions-row">
+      <a id="btnEnviarWhatsApp" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+        <i class="fab fa-whatsapp"></i>
+        <span>Confirmar registro por WhatsApp</span>
+      </a>
+    </div>
+  </div>
   </div>
 
   <script>
@@ -522,7 +560,7 @@
 
     function manejarPegadoTelefono(event) {
       event.preventDefault();
-      const textoPegado = (event.clipboardData || window.clipboardData || { getData: () => "" }).getData("text");
+      const textoPegado = (event.clipboardData || window.clipboardData || {getData: () => ""}).getData("text");
       const limpios = extraerDigitosTelefono(textoPegado);
       const inputEl = event.target;
       if (!inputEl) return;
@@ -537,7 +575,7 @@
       return digitos.length >= MIN_DIGITOS_TELEFONO && digitos.length <= MAX_DIGITOS_TELEFONO;
     }
 
-    function construirUrlWhatsApp({ email, nombre, telefono, preguntas }) {
+    function construirUrlWhatsApp({email, nombre, telefono, preguntas}) {
       const mensaje = [
         "Hola, confirmo mi registro en Columba Notebook Pro (30 días gratis).",
         "",
@@ -702,7 +740,7 @@
       });
     }
 
-    function rellenarCampoCorreo(correo, { forzar = false } = {}) {
+    function rellenarCampoCorreo(correo, {forzar = false} = {}) {
       const inputCorreo = document.getElementById("correo");
       if (!inputCorreo) return false;
 
@@ -728,11 +766,11 @@
     }
 
     function intentarAutocompletarCorreo() {
-      const { ultimo, historial } = recuperarHistorialEscrituraCorreo();
+      const {ultimo, historial} = recuperarHistorialEscrituraCorreo();
       actualizarDatalistCorreos(historial);
 
       if (ultimo) {
-        const aplicado = rellenarCampoCorreo(ultimo, { forzar: false });
+        const aplicado = rellenarCampoCorreo(ultimo, {forzar: false});
         if (aplicado) {
           registrarCorreoEnHistorial(ultimo);
         }
@@ -839,7 +877,7 @@
         cardConfirmacion.classList.add("visible");
         cardConfirmacion.style.setProperty("display", "block", "important");
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({top: 0, behavior: "smooth"});
     }
 
     async function enviarRegistro(e) {
@@ -915,7 +953,7 @@
         await fetch(ENDPOINT_COLUMBA, {
           method: "POST",
           mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          headers: {"Content-Type": "text/plain;charset=utf-8"},
           body: JSON.stringify(payload)
         });
 
